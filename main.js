@@ -191,6 +191,27 @@
       const card = document.createElement('article');
       card.className = 'project-card reveal is-visible';
 
+      if (project.image) {
+        const previewLink = document.createElement('a');
+        previewLink.className = 'project-preview';
+        previewLink.href = project.liveUrl;
+        previewLink.target = '_blank';
+        previewLink.rel = 'noopener noreferrer';
+        previewLink.setAttribute('aria-label', dict.btn_open_project + ' ' + copy.title);
+
+        const previewImg = document.createElement('img');
+        previewImg.className = 'project-preview-img';
+        previewImg.src = project.image;
+        previewImg.alt = copy.title;
+        previewImg.width = 960;
+        previewImg.height = 600;
+        previewImg.loading = 'lazy';
+        previewImg.decoding = 'async';
+
+        previewLink.appendChild(previewImg);
+        card.appendChild(previewLink);
+      }
+
       const top = document.createElement('div');
       top.className = 'project-card-top';
 

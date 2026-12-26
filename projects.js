@@ -11,6 +11,7 @@ window.PORTFOLIO_PROJECTS = [
     updated: '2026-12',
     liveUrl: 'https://sadaqa-jariyah.islam-apps.workers.dev/',
     repoUrl: 'https://github.com/bndq69/sadaqa-jariyah',
+    image: 'images/projects/sadaqa-jariyah.webp',
     hostingLabel: 'Cloudflare Workers',
     ar: {
       categoryLabel: 'منصة ويب',
@@ -43,6 +44,7 @@ window.PORTFOLIO_PROJECTS = [
     updated: '2026-12',
     liveUrl: 'https://eyadty.islam-apps.workers.dev/',
     repoUrl: 'https://github.com/bndq69/eyadty',
+    image: 'images/projects/eyadty.webp',
     hostingLabel: 'Cloudflare Workers',
     ar: {
       categoryLabel: 'حجز وخدمات',
@@ -75,6 +77,7 @@ window.PORTFOLIO_PROJECTS = [
     updated: '2026-12',
     liveUrl: 'https://far7ty.islam-apps.workers.dev/',
     repoUrl: 'https://github.com/bndq69/wedding-invitations',
+    image: 'images/projects/far7ty.webp',
     hostingLabel: 'Cloudflare Workers',
     ar: {
       categoryLabel: 'منصة ويب',
@@ -107,6 +110,7 @@ window.PORTFOLIO_PROJECTS = [
     updated: '2026-12',
     liveUrl: 'https://bndq69.github.io/catalogy/',
     repoUrl: 'https://github.com/bndq69/catalogy',
+    image: 'images/projects/catalogy.webp',
     hostingLabel: 'GitHub Pages',
     ar: {
       categoryLabel: 'متاجر وتشغيل',
@@ -139,6 +143,7 @@ window.PORTFOLIO_PROJECTS = [
     updated: '2026-12',
     liveUrl: 'https://bndq69.github.io/al-shifa-medical-center/',
     repoUrl: 'https://github.com/bndq69/al-shifa-medical-center',
+    image: 'images/projects/al-shifa-medical-center.webp',
     hostingLabel: 'GitHub Pages',
     ar: {
       categoryLabel: 'حجز وخدمات',
@@ -171,6 +176,7 @@ window.PORTFOLIO_PROJECTS = [
     updated: '2026-10',
     liveUrl: 'https://bndq69.github.io/smart-invoice-reader/',
     repoUrl: 'https://github.com/bndq69/smart-invoice-reader',
+    image: 'images/projects/smart-invoice-reader.webp',
     hostingLabel: 'GitHub Pages',
     ar: {
       categoryLabel: 'متاجر وتشغيل',

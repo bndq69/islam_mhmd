@@ -1,366 +1,352 @@
 /**
- * KINETIC PORTFOLIO MOTION & INTERACTION ENGINE
- * Islam Mohamed — Intelligent Systems & Data Solutions Architect
- * Strictly enforces Separation of Concerns, WCAG 2.1 AA, and Zero CLS
+ * Islam Mohamed Portfolio — Minimal Interaction Engine
+ * Arabic default (RTL) with English toggle (LTR), Dark/Light themes,
+ * category filters, compact frosted project cards, clear constellation canvas.
  */
 
 (function () {
   'use strict';
 
   /* ==========================================================================
-     1. BILINGUAL SYNCHRONIZATION DICTIONARY (EN / AR)
-     [STRICT ENFORCEMENT]: Zero occurrences of legacy automation terms in Arabic copy.
-     Replaced strictly with executive engineering vocabulary:
-     - "أنظمة ذكية" | "تدفقات تشغيل ذاتية" | "معالجة فورية" | "هندسة تكامل"
+     1. BILINGUAL DICTIONARY (AR DEFAULT / EN)
      ========================================================================== */
   const translations = {
-    en: {
-      meta_title: "Islam Mohamed | Intelligent Systems & Data Solutions Architect",
-      brand_name: "ISLAM MHMD",
-      brand_badge: "Systems Architect",
-      lang_label: "العربية",
+    ar: {
+      meta_title: 'إسلام محمد | منصات وتطبيقات ويب عملية',
+      meta_desc: 'معرض أعمال إسلام محمد — أصمم منصات حجز، متاجر وكتالوجات رقمية، وتطبيقات ويب عملية بواجهة واضحة وسهلة الاستخدام.',
+      brand_name: 'إسلام محمد',
+      lang_label: 'EN',
 
-      // Section 1: Identity & Authority
-      hero_status: "Available for Systems & Consulting",
-      hero_location: "Port Said, Egypt (Remote / Worldwide)",
-      hero_greeting: "Hi, I'm Islam.",
-      hero_title: "Intelligent Systems &amp; Data Solutions Architect",
-      hero_subtitle: "I architect end-to-end data pipelines, self-executing operational workflows, and executive analytics engines that convert fragmented spreadsheets into high-margin enterprise decisions.",
-      hero_cta_deal: "Start a Project",
-      hero_cta_pipeline: "Explore Systems Pipeline",
-      hero_scroll_txt: "Scroll to explore",
+      aria_brand: 'إسلام محمد — الرئيسية',
+      aria_lang: 'تبديل اللغة إلى الإنجليزية',
+      aria_theme: 'تبديل الوضع الليلي والنهاري',
+      aria_filters: 'تصفية المشاريع',
+      aria_wa: 'تواصل عبر واتساب',
+      aria_fb: 'تواصل عبر فيس بوك',
+      aria_email: 'إرسال بريد إلكتروني',
+      aria_top: 'العودة للأعلى',
 
-      // Section 2: Integrated Systems Pipeline
-      pipeline_tag: "4-Phase Kinetic Pipeline",
-      pipeline_title: "The Systems Engineering Pipeline",
-      pipeline_desc: "Bridging architectural execution with commercial profitability — from pristine data hygiene and self-executing workflows to operational field tools and decisive executive cockpits.",
+      hero_greeting: 'أهلاً، أنا إسلام محمد.',
+      hero_title: 'أصمم منصات حجز ومتاجر وتطبيقات ويب عملية.',
+      hero_subtitle: 'أنظمة ويب جاهزة للتشغيل الفوري، بواجهة واضحة وسهلة الاستخدام على الموبايل والديسكتوب.',
+      hero_status: 'متاح لمشاريع جديدة وفرص عمل',
+      hero_cta_contact: 'تواصل معايا',
 
-      // Phase 1
-      phase_1_badge: "01 // CLEANSE & STRUCTURE",
-      phase_1_title: "Data Cleansing & Enterprise Structuring",
-      phase_1_desc: "Diagnosing fragmented CRM and ERP tables, resolving schema conflicts, and engineering high-integrity Star Schema models with zero-defect data foundations.",
-      phase_1_m1_lbl: "Data Error Rate",
-      phase_1_m2_lbl: "Audit Integrity",
+      projects_title: 'المشاريع',
+      projects_desc: 'مجموعة من الأنظمة والتطبيقات التي قمت ببنائها وتشغيلها.',
+      filter_all: 'الكل',
+      filter_saas: 'منصات ويب',
+      filter_booking: 'حجز وخدمات',
+      filter_commerce: 'متاجر وتشغيل',
+      btn_open_project: 'معاينة',
 
-      // Phase 2
-      phase_2_badge: "02 // INTEGRATE & EXECUTE",
-      phase_2_title: "Self-Executing Pipelines & Integration",
-      phase_2_desc: "Engineering event-driven n8n workflows, custom webhooks, and REST APIs linking point-of-sale systems with live stock monitoring and immediate operational alerts.",
-      phase_2_m1_lbl: "Hours Saved / Wk",
-      phase_2_m2_lbl: "Stockout Risk",
+      contact_title: 'تواصل معايا',
+      contact_whatsapp: 'واتساب',
+      contact_facebook: 'فيس بوك',
+      contact_email: 'إيميل',
 
-      // Phase 3
-      phase_3_badge: "03 // OPERATIONAL APPS & TOOLS",
-      phase_3_title: "Systems Building: Web & Mobile Apps",
-      phase_3_desc: "Developing offline-first Android & Flutter applications paired with rapid Streamlit dashboards and Supabase backends for field operations, inventory handling, and dynamic billing.",
-      phase_3_m1_lbl: "Operational Speed",
-      phase_3_m2_lbl: "Data Loss Prevention",
-
-      // Phase 4
-      phase_4_badge: "04 // EXECUTIVE DECISIONS",
-      phase_4_title: "Executive Decision Systems & Advisory",
-      phase_4_desc: "Architecting Power BI executive cockpits with high-speed DAX calculations, sensitive margin simulations, and P&L advisory to empower confident leadership actions.",
-      phase_4_m1_lbl: "Net Margin Lift",
-      phase_4_m2_lbl: "Closing Speedup",
-
-      // Section 3: Direct Deal Hub
-      deal_tag: "Direct Collaboration",
-      deal_title: "Ready to engineer resilient systems for your business?",
-      deal_desc: "Whether you need to reconstruct messy spreadsheets, deploy self-executing operational pipelines, build specialized field tools, or unlock executive decision dashboards, let's discuss your project.",
-      deal_telegram_lbl: "Telegram",
-      deal_email_lbl: "Primary Email",
-      deal_copy_btn: "Copy",
-      deal_copied_toast: "Email copied to clipboard!",
-      deal_platforms_lbl: "Verified Freelance Platforms",
-      deal_location_note: "Base: <strong>Port Said, Egypt (GMT+2)</strong> • Delivering worldwide via remote systems architecture & consulting.",
-
-      footer_meta: "Engineered with precision in Port Said, Egypt • Kinetic Systems Architecture",
-      footer_top: "Top"
+      footer_meta: 'إسلام محمد — بورسعيد، مصر',
+      footer_top: 'للأعلى'
     },
 
-    ar: {
-      meta_title: "إسلام محمد | مهندس أنظمة وحلول بيانات ذكية",
-      brand_name: "إسلام محمد",
-      brand_badge: "مهندس أنظمة",
-      lang_label: "English",
+    en: {
+      meta_title: 'Islam Mohamed | Practical Web Platforms & Apps',
+      meta_desc: 'Portfolio of Islam Mohamed — building booking platforms, digital catalogs, and practical bilingual web apps.',
+      brand_name: 'Islam Mohamed',
+      lang_label: 'عربي',
 
-      // Section 1: Identity & Authority
-      hero_status: "متاح لهندسة الأنظمة والاستشارات",
-      hero_location: "بورسعيد، مصر (عن بعد / دولياً)",
-      hero_greeting: "أهلاً، أنا إسلام.",
-      hero_title: "مهندس أنظمة وحلول بيانات ذكية",
-      hero_subtitle: "أبني خطوط معالجة متكاملة للبيانات، وتدفقات تشغيل ذاتية، ومحركات تحليلية وتطبيقات ميدانية تحول الجداول المشتتة إلى قرارات ربحية حاسمة تعزز نمو الشركات.",
-      hero_cta_deal: "بدء مشروع جديد",
-      hero_cta_pipeline: "استعراض مسار الأنظمة",
-      hero_scroll_txt: "مرر لاستعراض المسار",
+      aria_brand: 'Islam Mohamed — Home',
+      aria_lang: 'Switch language to Arabic',
+      aria_theme: 'Toggle dark and light theme',
+      aria_filters: 'Filter projects',
+      aria_wa: 'Contact via WhatsApp',
+      aria_fb: 'Contact via Facebook',
+      aria_email: 'Send an email',
+      aria_top: 'Back to top',
 
-      // Section 2: Integrated Systems Pipeline
-      pipeline_tag: "بنية هندسية متكاملة من 4 مراحل",
-      pipeline_title: "مسار هندسة الأنظمة والبيانات",
-      pipeline_desc: "الجمع بين البراعة التقنية والتأثير التجاري — من تنظيف وهيكلة البيانات وتدفقات التشغيل الذاتية، وصولاً إلى بناء التطبيقات التشغيلية ولوحات القرارات التنفيذية.",
+      hero_greeting: "Hi, I'm Islam Mohamed.",
+      hero_title: 'I build practical booking platforms, digital catalogs, and web apps.',
+      hero_subtitle: 'Ready-to-use bilingual web systems designed for clarity and ease of use across mobile and desktop.',
+      hero_status: 'Available for projects and roles',
+      hero_cta_contact: 'Get in Touch',
 
-      // Phase 1
-      phase_1_badge: "01 // تنظيف وهيكلة",
-      phase_1_title: "تنظيف وهيكلة بيانات المؤسسات",
-      phase_1_desc: "تشخيص ومعالجة ملفات التصدير العشوائية من أنظمة CRM و ERP، وإزالة التكرارات، وبناء نماذج Star Schema موحدة لضمان أقصى درجات الدقة والنزاهة المالية.",
-      phase_1_m1_lbl: "تقليص أخطاء البيانات",
-      phase_1_m2_lbl: "موثوقية التدقيق المالي",
+      projects_title: 'Projects',
+      projects_desc: 'A selection of web platforms and apps I built and launched.',
+      filter_all: 'All',
+      filter_saas: 'Web Platforms',
+      filter_booking: 'Booking & Services',
+      filter_commerce: 'Shops & Operations',
+      btn_open_project: 'Preview',
 
-      // Phase 2
-      phase_2_badge: "02 // تكامل وتشغيل ذاتي",
-      phase_2_title: "تدفقات التشغيل الذاتية وهندسة التكامل",
-      phase_2_desc: "بناء خطوط معالجة تعتمد على محركات n8n والـ Webhooks والـ APIs لربط نقاط البيع وحساب المخزون وإرسال التنبيهات التشغيلية بشكل فوري ومستقل.",
-      phase_2_m1_lbl: "ساعات موفرة أسبوعياً",
-      phase_2_m2_lbl: "خفض مخاطر نفاد المخزون",
+      contact_title: 'Get in Touch',
+      contact_whatsapp: 'WhatsApp',
+      contact_facebook: 'Facebook',
+      contact_email: 'Email',
 
-      // Phase 3
-      phase_3_badge: "03 // تطبيقات وأدوات تشغيلية",
-      phase_3_title: "بناء الأنظمة والتطبيقات التشغيلية (ويب وجوال)",
-      phase_3_desc: "تطوير تطبيقات جوال بـ Flutter وتطبيقات ويب سريعة بـ Streamlit و Supabase تدعم العمل دون إنترنت لإدارة الفواتير والعمليات الميدانية بكفاءة متناهية.",
-      phase_3_m1_lbl: "مضاعفة سرعة العمليات",
-      phase_3_m2_lbl: "منع فقدان البيانات",
-
-      // Phase 4
-      phase_4_badge: "04 // قرارات تنفيذية واستشارات",
-      phase_4_title: "أنظمة القرارات التنفيذية واستشارات الأرباح",
-      phase_4_desc: "تصميم لوحات Power BI قيادية بمعادلات DAX متقدمة، ونماذج محاكاة التسعير الديناميكي لكشف تسريبات الأرباح وتوجيه قرارات الإدارة العليا بثقة كاملة.",
-      phase_4_m1_lbl: "نمو صافي الهامش الربحي",
-      phase_4_m2_lbl: "تسريع إغلاق التقارير",
-
-      // Section 3: Direct Deal Hub
-      deal_tag: "تعاون مباشر واستشارات",
-      deal_title: "جاهز لتحويل تحديات أعمالك إلى أنظمة رقمية ذكية وقرارات رابحة؟",
-      deal_desc: "سواء كنت بحاجة لتنظيف وهيكلة البيانات، أو بناء تدفقات تشغيل ذاتية، أو تطوير أدوات ميدانية وتطبيقات مخصصة، أو إعداد لوحات قيادية تنفيذية، يسعدني مناقشة مشروعك.",
-      deal_telegram_lbl: "تيليجرام",
-      deal_email_lbl: "البريد الإلكتروني المباشر",
-      deal_copy_btn: "نسخ",
-      deal_copied_toast: "تم نسخ البريد الإلكتروني للحافظة!",
-      deal_platforms_lbl: "منصات العمل الحر المعتمدة",
-      deal_location_note: "المقر: <strong>بورسعيد، مصر (توقيت القاهرة GMT+2)</strong> • تقديم الاستشارات وتنفيذ الحلول للعملاء حول العالم.",
-
-      footer_meta: "صُمم ونُفذ بدقة هندسية في بورسعيد، مصر • معمارية الأنظمة الحركية",
-      footer_top: "للأعلى"
+      footer_meta: 'Islam Mohamed — Port Said, Egypt',
+      footer_top: 'Top'
     }
   };
 
   /* ==========================================================================
-     2. THEME CONTROLLER (Light / Dark)
+     2. THEME CONTROLLER (Clear Moon Icon in Dark Mode, Synchronized Switch)
      ========================================================================== */
   const root = document.documentElement;
+  const body = document.body;
   const themeToggleBtn = document.getElementById('themeToggleBtn');
   const themeIcon = document.getElementById('themeIcon');
 
-  function applyTheme(theme) {
+  const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"/><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"/></svg>';
+
+  function applyTheme(theme, skipTransition) {
+    if (skipTransition && body) {
+      body.classList.add('theme-switching');
+    }
     root.setAttribute('data-theme', theme);
     localStorage.setItem('theme_preference', theme);
     if (themeIcon) {
-      themeIcon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+      // Light mode shows crisp crescent moon (never gear-like); dark mode shows delicate thin-ray sun SVG
+      themeIcon.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
+    }
+    if (skipTransition && body) {
+      void body.offsetHeight;
+      requestAnimationFrame(function () {
+        body.classList.remove('theme-switching');
+      });
     }
   }
 
   const savedTheme = localStorage.getItem('theme_preference');
-  if (savedTheme) {
-    applyTheme(savedTheme);
-  } else {
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    applyTheme(prefersDark ? 'dark' : 'light');
-  }
+  applyTheme(savedTheme === 'light' ? 'light' : 'dark', false);
 
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', function () {
-      const current = root.getAttribute('data-theme') || 'light';
-      applyTheme(current === 'dark' ? 'light' : 'dark');
+      const current = root.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark', true);
     });
   }
 
   /* ==========================================================================
-     3. I18N BILINGUAL CONTROLLER (En / Ar)
+     3. PROJECTS RENDERER & CATEGORY FILTER
      ========================================================================== */
-  const langToggleBtn = document.getElementById('langToggleBtn');
-  const langLabel = document.getElementById('langLabel');
+  const projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
+  const projectFiltersEl = document.getElementById('projectFilters');
+  const projectsGridEl = document.getElementById('projectsGrid');
+  let activeCategory = 'all';
 
-  function applyLanguage(lang) {
-    root.setAttribute('lang', lang);
-    root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-    localStorage.setItem('lang_preference', lang);
+  function getCategoryCount(category) {
+    if (category === 'all') return projects.length;
+    return projects.filter(function (p) { return p.category === category; }).length;
+  }
 
-    const dict = translations[lang] || translations.en;
+  function renderFilters(lang) {
+    if (!projectFiltersEl) return;
+    const dict = translations[lang] || translations.ar;
+    const cats = [
+      { id: 'all', label: dict.filter_all },
+      { id: 'saas', label: dict.filter_saas },
+      { id: 'booking', label: dict.filter_booking },
+      { id: 'commerce', label: dict.filter_commerce }
+    ];
 
-    // Synchronize browser tab title
-    document.title = dict.meta_title;
+    projectFiltersEl.textContent = '';
+    cats.forEach(function (cat) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'filter-tab' + (activeCategory === cat.id ? ' is-active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', activeCategory === cat.id ? 'true' : 'false');
 
-    // Update toggle button text
-    if (langLabel) {
-      langLabel.textContent = dict.lang_label;
-    }
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = cat.label;
 
-    // Update all localized elements
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key]) {
-        el.innerHTML = dict[key];
-      }
+      const countSpan = document.createElement('span');
+      countSpan.className = 'filter-count';
+      countSpan.textContent = String(getCategoryCount(cat.id));
+
+      btn.appendChild(labelSpan);
+      btn.appendChild(countSpan);
+
+      btn.addEventListener('click', function () {
+        activeCategory = cat.id;
+        renderFilters(lang);
+        renderProjects(lang);
+      });
+
+      projectFiltersEl.appendChild(btn);
     });
   }
 
-  const savedLang = localStorage.getItem('lang_preference') || 'en';
+  function renderProjects(lang) {
+    if (!projectsGridEl) return;
+    const dict = translations[lang] || translations.ar;
+    const filtered = activeCategory === 'all'
+      ? projects
+      : projects.filter(function (p) { return p.category === activeCategory; });
+
+    projectsGridEl.textContent = '';
+    filtered.forEach(function (project) {
+      const copy = project[lang] || project.ar;
+      const card = document.createElement('article');
+      card.className = 'project-card reveal is-visible';
+
+      const top = document.createElement('div');
+      top.className = 'project-card-top';
+
+      const heading = document.createElement('div');
+      heading.className = 'project-heading';
+
+      const titleEl = document.createElement('h3');
+      titleEl.className = 'project-title';
+      titleEl.textContent = copy.title;
+
+      const categoryEl = document.createElement('span');
+      categoryEl.className = 'project-category';
+      categoryEl.textContent = copy.categoryLabel;
+
+      heading.appendChild(titleEl);
+      heading.appendChild(categoryEl);
+
+      const openLink = document.createElement('a');
+      openLink.className = 'project-open-link';
+      openLink.href = project.liveUrl;
+      openLink.target = '_blank';
+      openLink.rel = 'noopener noreferrer';
+      openLink.setAttribute('aria-label', dict.btn_open_project + ' ' + copy.title);
+
+      const openText = document.createElement('span');
+      openText.textContent = dict.btn_open_project;
+      const openIcon = document.createElement('i');
+      openIcon.className = 'fas fa-arrow-up-right-from-square';
+      openIcon.setAttribute('aria-hidden', 'true');
+      openLink.appendChild(openText);
+      openLink.appendChild(openIcon);
+
+      top.appendChild(heading);
+      top.appendChild(openLink);
+
+      const outcomeEl = document.createElement('p');
+      outcomeEl.className = 'project-outcome';
+      outcomeEl.textContent = copy.outcome;
+
+      const highlightsUl = document.createElement('ul');
+      highlightsUl.className = 'project-highlights';
+      copy.highlights.forEach(function (item) {
+        const li = document.createElement('li');
+        li.textContent = item;
+        highlightsUl.appendChild(li);
+      });
+
+      const stackWrap = document.createElement('div');
+      stackWrap.className = 'project-stack-list';
+      stackWrap.setAttribute('dir', 'ltr');
+      project.stack.forEach(function (tech) {
+        const span = document.createElement('span');
+        span.textContent = tech;
+        stackWrap.appendChild(span);
+      });
+
+      card.appendChild(top);
+      card.appendChild(outcomeEl);
+      card.appendChild(highlightsUl);
+      card.appendChild(stackWrap);
+
+      projectsGridEl.appendChild(card);
+    });
+  }
+
+  /* ==========================================================================
+     4. BILINGUAL I18N CONTROLLER (AR DEFAULT / EN)
+     ========================================================================== */
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const langLabel = document.getElementById('langLabel');
+  const metaDescEl = document.querySelector('meta[name="description"]');
+
+  function applyLanguage(lang) {
+    const safeLang = lang === 'en' ? 'en' : 'ar';
+    root.setAttribute('lang', safeLang);
+    root.setAttribute('dir', safeLang === 'ar' ? 'rtl' : 'ltr');
+    localStorage.setItem('lang_preference', safeLang);
+
+    const dict = translations[safeLang];
+    document.title = dict.meta_title;
+    if (metaDescEl) metaDescEl.setAttribute('content', dict.meta_desc);
+    if (langLabel) langLabel.textContent = dict.lang_label;
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) {
+        el.textContent = dict[key];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n-aria');
+      if (dict[key]) {
+        el.setAttribute('aria-label', dict[key]);
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n-alt');
+      if (dict[key]) {
+        el.setAttribute('alt', dict[key]);
+      }
+    });
+
+    renderFilters(safeLang);
+    renderProjects(safeLang);
+  }
+
+  const savedLang = localStorage.getItem('lang_preference') || 'ar';
   applyLanguage(savedLang);
 
   if (langToggleBtn) {
     langToggleBtn.addEventListener('click', function () {
-      const current = root.getAttribute('lang') || 'en';
-      applyLanguage(current === 'en' ? 'ar' : 'en');
+      const current = root.getAttribute('lang') || 'ar';
+      applyLanguage(current === 'ar' ? 'en' : 'ar');
     });
   }
 
   /* ==========================================================================
-     4. KINETIC SCROLL-DRIVEN PIPELINE ENGINE & ANIMATED COUNTERS
+     5. SUBTLE SCROLL REVEAL ANIMATION
      ========================================================================== */
-  const pipelineSection = document.getElementById('pipeline');
-  const spineFill = document.getElementById('spineFill');
-  const phaseCards = document.querySelectorAll('.pipeline-phase-card');
-
-  // Track spine illumination as user scrolls through Section 2
-  function updateSpineScroll() {
-    if (!pipelineSection || !spineFill) return;
-    const rect = pipelineSection.getBoundingClientRect();
-    const windowH = window.innerHeight;
-
-    // Calculate progression percentage through pipeline section
-    const startY = rect.top - windowH * 0.4;
-    const totalDist = rect.height;
-    let progress = (-startY) / totalDist;
-    progress = Math.max(0, Math.min(1, progress));
-
-    spineFill.style.height = (progress * 100) + '%';
-  }
-
-  window.addEventListener('scroll', updateSpineScroll, { passive: true });
-  updateSpineScroll();
-
-  // Metric Count-Up Helper Function (Standard Dynamic Prefix/Suffix Support)
-  function animateMetricCounter(el) {
-    if (el.dataset.animated === 'true') return;
-    el.dataset.animated = 'true';
-
-    // Support explicit data-target as well as fallback data-count
-    const rawTarget = el.dataset.target !== undefined ? el.dataset.target : (el.dataset.count || '0');
-    const prefix = el.dataset.prefix || '';
-    const suffix = el.dataset.suffix || '';
-    const targetNum = parseFloat(rawTarget);
-    const hasDecimals = rawTarget.includes('.');
-
-    if (isNaN(targetNum)) {
-      el.textContent = prefix + rawTarget + suffix;
-      return;
-    }
-
-    const duration = 1200;
-    const startTime = performance.now();
-
-    function step(now) {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // Ease out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = targetNum * eased;
-
-      el.textContent = prefix + (hasDecimals ? current.toFixed(1) : Math.round(current)) + suffix;
-
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      } else {
-        el.textContent = prefix + (hasDecimals ? targetNum.toFixed(1) : targetNum) + suffix;
-      }
-    }
-
-    requestAnimationFrame(step);
-  }
-
-  // IntersectionObserver for phase activation and metric triggering
-  const phaseObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-active');
-        // Trigger counters inside this phase
-        entry.target.querySelectorAll('.metric-val-num[data-target], .metric-val-num[data-count]').forEach(animateMetricCounter);
-      }
-    });
-  }, {
-    threshold: 0.25,
-    rootMargin: '0px 0px -50px 0px'
-  });
-
-  phaseCards.forEach(function (card) {
-    phaseObserver.observe(card);
-  });
-
-  /* ==========================================================================
-     6. 1-CLICK COPY EMAIL HELPER WITH TOAST
-     ========================================================================== */
-  const emailCopyBtn = document.getElementById('emailCopyBtn');
-  const copyToast = document.getElementById('copyToast');
-  const emailRawValue = 'islambndq@gmail.com';
-
-  if (emailCopyBtn) {
-    emailCopyBtn.addEventListener('click', function () {
-      function notifySuccess() {
-        if (copyToast) {
-          copyToast.style.display = 'block';
-          setTimeout(function () {
-            copyToast.style.display = 'none';
-          }, 3500);
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
         }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
 
-        const curLang = root.getAttribute('lang') || 'en';
-        const copiedLabel = curLang === 'ar' ? 'تم النسخ' : 'Copied';
-        const defaultLabel = curLang === 'ar' ? 'نسخ' : 'Copy';
-
-        emailCopyBtn.innerHTML = '<i class="fas fa-check"></i> ' + copiedLabel;
-        setTimeout(function () {
-          emailCopyBtn.innerHTML = '<i class="fas fa-copy"></i> ' + defaultLabel;
-        }, 3000);
-      }
-
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(emailRawValue).then(notifySuccess).catch(function () {
-          fallbackClipboard(emailRawValue, notifySuccess);
-        });
-      } else {
-        fallbackClipboard(emailRawValue, notifySuccess);
-      }
+    revealItems.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    revealItems.forEach(function (el) {
+      el.classList.add('is-visible');
     });
   }
 
-  function fallbackClipboard(text, cb) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand('copy');
-      cb();
-    } catch (err) {
-      console.error('Fallback copy error:', err);
-    }
-    document.body.removeChild(ta);
-  }
-
   /* ==========================================================================
-     7. AMBIENT DATA CONSTELLATION CANVAS (Site-Wide Motion)
+     6. RESTORED CLEAR CONSTELLATION ANIMATION (Cyan/Blue Nodes & Lines)
      ========================================================================== */
   (function initAmbientConstellation() {
     const canvas = document.getElementById('ambientCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    let width, height;
-    let particles = [];
-    let animId;
+    if (!ctx) return;
 
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
+
+    let width, height;
+    const particles = [];
+    let animId = null;
 
     function resize() {
       width = canvas.width = window.innerWidth;
@@ -369,14 +355,14 @@
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    const count = Math.min(Math.floor(window.innerWidth / 28), 44);
+    const count = Math.min(Math.floor(window.innerWidth / 25), 52);
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5,
-        radius: Math.random() * 1.8 + 1.2
+        vx: (Math.random() - 0.5) * 0.48,
+        vy: (Math.random() - 0.5) * 0.48,
+        radius: Math.random() * 2 + 1.3
       });
     }
 
@@ -384,8 +370,9 @@
       ctx.clearRect(0, 0, width, height);
 
       const isDark = root.getAttribute('data-theme') === 'dark';
-      const nodeColor = isDark ? 'rgba(56, 189, 248, 0.40)' : 'rgba(37, 99, 235, 0.30)';
-      const lineColor = isDark ? 'rgba(56, 189, 248, ' : 'rgba(37, 99, 235, ';
+      const nodeColor = isDark ? 'rgba(56, 189, 248, 0.85)' : 'rgba(29, 78, 216, 0.6)';
+      const linePrefix = isDark ? 'rgba(56, 189, 248, ' : 'rgba(29, 78, 216, ';
+      const maxDist = 155;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -403,13 +390,13 @@
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (dist < 105) {
+          if (dist < maxDist) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            const alpha = (1 - dist / 105) * (isDark ? 0.16 : 0.10);
-            ctx.strokeStyle = lineColor + alpha + ')';
-            ctx.lineWidth = 1;
+            const alpha = (1 - dist / maxDist) * (isDark ? 0.48 : 0.28);
+            ctx.strokeStyle = linePrefix + alpha + ')';
+            ctx.lineWidth = 1.3;
             ctx.stroke();
           }
         }
@@ -420,17 +407,15 @@
 
     render();
 
-    // Pause when tab is invisible to conserve CPU
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) {
         if (animId) {
           cancelAnimationFrame(animId);
           animId = null;
         }
-      } else {
-        if (!animId) render();
+      } else if (!animId) {
+        render();
       }
     });
   })();
-
 })();

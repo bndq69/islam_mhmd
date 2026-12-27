@@ -5,6 +5,38 @@
  */
 window.PORTFOLIO_PROJECTS = [
   {
+    id: 'seerty',
+    category: 'saas',
+    icon: 'fa-file-lines',
+    updated: '2026-12',
+    liveUrl: 'https://seerty.islam-apps.workers.dev/',
+    image: 'images/projects/seerty.webp',
+    hostingLabel: 'Cloudflare Workers',
+    ar: {
+      categoryLabel: 'منصة ويب',
+      title: 'سيرتي',
+      tagline: 'منصة لبناء سيرة ذاتية إنجليزية من صفحة واحدة A4 متوافقة مع أنظمة ATS.',
+      outcome: 'تساعد الباحثين عن عمل على كتابة سيرتهم بالإنجليزية مع معاينة حية لورقة A4 وتنبيهات ATS فورية، ثم تنزيل نسختي PDF وWord نظيفتين بعد التفعيل.',
+      highlights: [
+        '3 قوالب عمود واحد ثابتة مع معاينة حية ومؤشر امتلاء صفحة A4',
+        'حفظ تلقائي محلي في المتصفح وتنبيهات فورية لقواعد ATS',
+        'تفعيل عبر واتساب وتنزيل ملفات PDF وWord (DOCX) بدون علامة مائية'
+      ]
+    },
+    en: {
+      categoryLabel: 'Web Platform',
+      title: 'Seerty',
+      tagline: 'Single-page A4 English ATS-ready resume builder with live preview.',
+      outcome: 'Helps job seekers write a clean English CV with a true-A4 live preview and instant ATS checks, then download watermark-free PDF and Word files after activation.',
+      highlights: [
+        '3 fixed single-column templates with live A4 preview and fill meter',
+        'Local browser autosave with real-time ATS validation cues',
+        'WhatsApp activation flow with clean PDF and Word (DOCX) downloads'
+      ]
+    },
+    stack: ['TypeScript', 'Hono', 'Cloudflare Workers', 'D1', 'Cron', 'pdf-lib', 'docx']
+  },
+  {
     id: 'sadaqa-jariyah',
     category: 'saas',
     icon: 'fa-heart',
